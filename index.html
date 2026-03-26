@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur Boîtier Musical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── En-tête : navigation mélodies ── -->
+    <header id="header">
+      <button id="btn-prev" class="nav-btn" title="Mélodie précédente">◀</button>
+      <div id="melody-info">
+        <span id="melody-name">Chargement…</span>
+        <span id="melody-index" class="melody-index"></span>
+      </div>
+      <button id="btn-next" class="nav-btn" title="Mélodie suivante">▶</button>
+    </header>
+
+    <!-- ── Plateau : figurines instruments ── -->
+    <main id="plateau">
+      <div id="instruments-grid"></div>
+      <p id="no-melody" class="hidden">
+        Aucune mélodie trouvée.<br>
+        Ajoutez des dossiers contenant des .mp3 dans <code>/audio</code>.
+      </p>
+    </main>
+
+    <!-- ── Pied de page : volume, timer, stop ── -->
+    <footer id="footer">
+      <div class="footer-left">
+        <label for="volume" class="volume-label">🔊</label>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+      </div>
+      <div class="footer-center">
+        <span id="clock" class="clock">0:00</span>
+      </div>
+      <div class="footer-right">
+        <button id="btn-stop" class="stop-btn">⏹ Stop</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

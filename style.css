@@ -1,0 +1,257 @@
+/* ============================================================
+   Simulateur Boîtier Musical — style.css
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:            #f0f2f5;
+  --surface:       #ffffff;
+  --border:        #dde1e7;
+  --primary:       #4361ee;
+  --primary-light: #eef0fd;
+  --text:          #1d2130;
+  --text-muted:    #6b7280;
+  --danger:        #ef4444;
+  --shadow-md:     0 4px 20px rgba(0, 0, 0, 0.10);
+  --radius-sm:     8px;
+  --radius-md:     16px;
+  --transition:    140ms ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+#app {
+  width: 900px;
+  max-width: 100%;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── En-tête ── */
+#header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+#melody-info {
+  flex: 1;
+  text-align: center;
+}
+#melody-name {
+  font-size: 22px;
+  font-weight: 700;
+  display: block;
+  letter-spacing: -0.2px;
+}
+.melody-index {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Plateau ── */
+#plateau {
+  padding: 36px 28px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#instruments-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* Carte instrument */
+.instrument-card {
+  width: 128px;
+  padding: 22px 12px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition),
+    opacity var(--transition);
+}
+
+.instrument-card:hover:not(.disabled):not(.loading) {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(67, 97, 238, 0.15);
+}
+
+.instrument-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+}
+
+/* Instrument absent de la mélodie courante */
+.instrument-card.disabled {
+  opacity: 0.30;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* En cours de chargement */
+.instrument-card.loading {
+  opacity: 0.55;
+  cursor: wait;
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.80; }
+}
+
+.card-icon {
+  font-size: 44px;
+  line-height: 1;
+  display: block;
+}
+.card-name {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--text-muted);
+  letter-spacing: 0.2px;
+}
+.instrument-card.active .card-name {
+  color: var(--primary);
+}
+
+#no-melody {
+  text-align: center;
+  color: var(--text-muted);
+  line-height: 2;
+}
+#no-melody code {
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+
+/* ── Pied de page ── */
+#footer {
+  display: flex;
+  align-items: center;
+  padding: 16px 28px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  gap: 12px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.volume-label { font-size: 22px; cursor: default; }
+
+#volume {
+  flex: 1;
+  max-width: 180px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 4px;
+}
+
+.footer-center { flex: 1; text-align: center; }
+
+.clock {
+  font-family: 'Courier New', monospace;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  transition: color var(--transition);
+}
+.clock.playing { color: var(--primary); }
+
+.footer-right { flex: 1; display: flex; justify-content: flex-end; }
+
+.stop-btn {
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+.stop-btn:hover {
+  background: #fef2f2;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ── Toast d'erreur ── */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1d2130;
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 250ms;
+  pointer-events: none;
+  z-index: 99;
+  white-space: nowrap;
+}
+#toast.visible { opacity: 1; }
+
+.hidden { display: none !important; }
