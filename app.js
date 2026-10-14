@@ -156,12 +156,47 @@ function renderInstruments(melody) {
 // ============================================================
 // Navigation entre mélodies
 // ============================================================
-function changeMelody(delta) {
+async function changeMelody(delta) {
   const next = state.currentIndex + delta;
   if (next < 0 || next >= state.melodies.length) return;
-  stopAll();
+
+  // Mémoriser les instruments actuellement posés sur le plateau
+  const previouslyActive = Object.keys(state.activeTracks);
+
+  // Arrêter les pistes sans remettre le timer à zéro (on va relancer)
+  Object.keys(state.activeTracks).forEach(stopTrack);
+  state.playbackBaseTime = null;
+  state.playbackOffset   = 0;
+
   state.currentIndex = next;
   renderMelody();
+
+  // Relancer automatiquement les instruments qui existent dans la nouvelle mélodie
+  const newMelody = state.melodies[state.currentIndex];
+  const available = new Set(newMelody.instruments);
+  const toRestart = previouslyActive.filter(name => available.has(name));
+
+  if (toRestart.length === 0) {
+    // Aucun instrument à relancer : mettre à jour l'affichage du timer
+    $clock.textContent = '0:00';
+    $clock.classList.remove('playing');
+    return;
+  }
+
+  // Lancer tous les instruments en parallèle
+  await Promise.all(toRestart.map(async name => {
+    state.loadingSet.add(name);
+    setCardLoading(name, true);
+    try {
+      await startTrack(name);
+    } catch (e) {
+      console.error(`Erreur chargement "${name}" :`, e);
+      showToast(`Impossible de charger "${name}.mp3"`);
+    }
+    state.loadingSet.delete(name);
+    setCardLoading(name, false);
+    updateCardState(name);
+  }));
 }
 
 // ============================================================

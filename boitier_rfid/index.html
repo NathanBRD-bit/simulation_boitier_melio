@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boîtier Musical RFID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── En-tête : navigation mélodies + état lecteur ── -->
+    <header id="header">
+      <button id="btn-prev" class="nav-btn" title="Mélodie précédente">◀</button>
+      <div id="melody-info">
+        <span id="melody-name">Chargement…</span>
+        <span id="melody-index" class="melody-index"></span>
+      </div>
+      <button id="btn-next" class="nav-btn" title="Mélodie suivante">▶</button>
+      <div id="reader-status" class="reader-status" title="État du lecteur RFID">
+        <span class="dot"></span><span id="reader-label">Lecteur…</span>
+      </div>
+    </header>
+
+    <!-- ── Plateau : figurines instruments (pilotées par RFID) ── -->
+    <main id="plateau">
+      <div id="instruments-grid"></div>
+      <p id="no-melody" class="hidden">
+        Aucune mélodie trouvée.<br>
+        Ajoutez des dossiers contenant des .mp3 dans <code>/audio</code>.
+      </p>
+    </main>
+
+    <!-- ── Pied de page : volume, timer ── -->
+    <footer id="footer">
+      <div class="footer-left">
+        <label for="volume" class="volume-label">🔊</label>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+      </div>
+      <div class="footer-center">
+        <span id="clock" class="clock">0:00</span>
+      </div>
+      <div class="footer-right">
+        <span class="hint">Posez une figurine sur le lecteur 🎵</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ── Voile de déverrouillage : le navigateur exige un geste pour le son ── -->
+  <div id="audio-lock" class="hidden">
+    <div class="audio-lock-box">
+      <span class="audio-lock-icon">🔊</span>
+      <strong>Appuyez pour activer le son</strong>
+      <span class="audio-lock-hint">
+        Le navigateur bloque l'audio jusqu'au premier appui sur la page.
+      </span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
